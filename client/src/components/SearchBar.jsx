@@ -28,6 +28,10 @@ const SearchBar = ({ inputValue, setInputValue, fetchUserData, setUsers }) => {
       >
         Search
       </button>
+
+      <button className="border border-white px-5 py-3 rounded-xl text-lg">
+        Add User
+      </button>
     </div>
   );
 };
