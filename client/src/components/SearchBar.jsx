@@ -18,6 +18,12 @@ const SearchBar = () => {
     }
     try {
       const response = await fetch(`http://localhost:8001/api/users/${id}`);
+      console.log(response);
+
+      if (!response.ok) {
+        throw new Error("User not found");
+      }
+
       const data = await response.json();
       const userArray = [data];
       setUsers(userArray);
