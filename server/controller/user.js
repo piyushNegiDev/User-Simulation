@@ -38,14 +38,18 @@ async function handleCreateUser(req, res) {
   const lastUser = await User.findOne().sort({ _id: -1 });
   const newUserId = lastUser.userId + 1;
 
-  const result = await User.create({
-    first_name: body.first_name,
-    last_name: body.last_name,
-    email: body.email,
-    gender: body.gender,
-    job_title: body.job_title,
-    userId: newUserId,
-  });
+  try {
+    const result = await User.create({
+      first_name: body.first_name,
+      last_name: body.last_name,
+      email: body.email,
+      gender: body.gender,
+      job_title: body.job_title,
+      userId: newUserId,
+    });
+  } catch (err) {
+    return res.status(400).json({ msg: "Email Already Exists" });
+  }
 
   return res.status(201).json({ msg: "User Created", id: newUserId });
 }
