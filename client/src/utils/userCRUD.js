@@ -22,3 +22,52 @@ export const addUser = async ({ values, fetchUserData, setAddingUser }) => {
     setAddingUser(false);
   }
 };
+
+export const searchUser = async ({
+  id,
+  inputValue,
+  fetchUserData,
+  setUserNotFound,
+  setUsers,
+}) => {
+  if (!inputValue) {
+    fetchUserData();
+    return;
+  }
+  try {
+    const response = await fetch(`http://localhost:8001/api/users/${id}`);
+    console.log(response);
+
+    if (!response.ok) {
+      throw new Error("User not found");
+    }
+
+    const data = await response.json();
+    const userArray = [data];
+    setUsers(userArray);
+    setUserNotFound(false);
+  } catch (err) {
+    console.log(err.message);
+    setUserNotFound(true);
+  }
+};
+
+export const deleteUser = async ({ id, setUserNotFound, fetchUserData }) => {
+  try {
+    const response = await fetch(`http://localhost:8001/api/users/${id}`, {
+      method: "DELETE",
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    setUserNotFound(false);
+    fetchUserData();
+    console.log(data);
+  } catch (err) {
+    console.log(err.message);
+    setUserNotFound(true);
+  }
+};

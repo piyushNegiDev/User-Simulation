@@ -27,11 +27,7 @@ const Users = () => {
         <div>
           {users.map((user) => {
             return (
-              <User
-                user={user}
-                key={user.user.userId}
-                className={"max-w-100"}
-              />
+              <User user={user} key={user.userId} className={"max-w-100"} />
             );
           })}
         </div>

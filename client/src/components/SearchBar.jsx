@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import { AppDataContext } from "../context/AppDataContext";
+import { searchUser, deleteUser } from "../utils/userCRUD";
 
 const SearchBar = () => {
   const {
@@ -11,48 +12,25 @@ const SearchBar = () => {
     setAddingUser,
   } = useContext(AppDataContext);
 
-  const searchUser = async (id) => {
-    if (!inputValue) {
-      fetchUserData();
-      return;
-    }
-    try {
-      const response = await fetch(`http://localhost:8001/api/users/${id}`);
-      console.log(response);
+  //   const deleteUser = async (id) => {
+  //     try {
+  //       const response = await fetch(`http://localhost:8001/api/users/${id}`, {
+  //         method: "DELETE",
+  //       });
 
-      if (!response.ok) {
-        throw new Error("User not found");
-      }
+  //       if (!response.ok) {
+  //         throw new Error(`HTTP error! Status: ${response.status}`);
+  //       }
 
-      const data = await response.json();
-      const userArray = [data];
-      setUsers(userArray);
-      setUserNotFound(false);
-    } catch (err) {
-      console.log(err.message);
-      setUserNotFound(true);
-    }
-  };
-
-  const deleteUser = async (id) => {
-    try {
-      const response = await fetch(`http://localhost:8001/api/users/${id}`, {
-        method: "DELETE",
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-
-      const data = await response.json();
-      setUserNotFound(false);
-      fetchUserData();
-      console.log(data);
-    } catch (err) {
-      console.log(err.message);
-      setUserNotFound(true);
-    }
-  };
+  //       const data = await response.json();
+  //       setUserNotFound(false);
+  //       fetchUserData();
+  //       console.log(data);
+  //     } catch (err) {
+  //       console.log(err.message);
+  //       setUserNotFound(true);
+  //     }
+  //   };
 
   return (
     <div className="flex gap-5 mb-10">
@@ -70,7 +48,14 @@ const SearchBar = () => {
         className="border px-5 py-3 rounded-xl text-lg"
         onClick={() => {
           setAddingUser(false);
-          searchUser(Number(inputValue));
+          const id = Number(inputValue);
+          searchUser({
+            id,
+            inputValue,
+            fetchUserData,
+            setUserNotFound,
+            setUsers,
+          });
         }}
       >
         Search
@@ -88,7 +73,8 @@ const SearchBar = () => {
 
       <button
         onClick={() => {
-          deleteUser(Number(inputValue));
+          const id = Number(inputValue);
+          deleteUser({ id, setUserNotFound, fetchUserData });
         }}
         className="border px-5 py-3 rounded-xl text-lg"
       >
