@@ -12,26 +12,6 @@ const SearchBar = () => {
     setAddingUser,
   } = useContext(AppDataContext);
 
-  //   const deleteUser = async (id) => {
-  //     try {
-  //       const response = await fetch(`http://localhost:8001/api/users/${id}`, {
-  //         method: "DELETE",
-  //       });
-
-  //       if (!response.ok) {
-  //         throw new Error(`HTTP error! Status: ${response.status}`);
-  //       }
-
-  //       const data = await response.json();
-  //       setUserNotFound(false);
-  //       fetchUserData();
-  //       console.log(data);
-  //     } catch (err) {
-  //       console.log(err.message);
-  //       setUserNotFound(true);
-  //     }
-  //   };
-
   return (
     <div className="flex gap-5 mb-10">
       <input

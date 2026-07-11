@@ -2,6 +2,8 @@ import { Route, Routes } from "react-router-dom";
 import Users from "./components/Users";
 import { useEffect, useState } from "react";
 import { AppDataContext } from "./context/AppDataContext";
+import LoginForm from "./components/LoginForm";
+import SignUpForm from "./components/SignUpForm";
 
 const App = () => {
   const [users, setUsers] = useState([]);
@@ -65,7 +67,8 @@ const Paths = () => {
   return (
     <Routes>
       <Route index element={<Users />} />
-      {/* <Route path="/addUser" element={<AddUserPage />} /> */}
+      <Route path="/login" element={<LoginForm />} />
+      <Route path="/signup" element={<SignUpForm />} />
     </Routes>
   );
 };
