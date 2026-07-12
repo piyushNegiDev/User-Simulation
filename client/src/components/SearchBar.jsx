@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { AppDataContext } from "../context/AppDataContext";
 import { searchUser, deleteUser } from "../utils/userCRUD";
+import { useNavigate } from "react-router-dom";
 
 const SearchBar = () => {
   const {
@@ -11,6 +12,32 @@ const SearchBar = () => {
     setUsers,
     setAddingUser,
   } = useContext(AppDataContext);
+
+  const navigate = useNavigate();
+
+  const handleUserLogout = async () => {
+    try {
+      const response = await fetch("http://localhost:8001/api/auth/logout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+      });
+      if (!response.ok) {
+        throw new Error("Something went wrong!");
+      }
+      const data = await response.json();
+
+      if (data.success) {
+        navigate("/login");
+      }
+      //   console.log(data.success);
+      //   console.log(data);
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
 
   return (
     <div className="flex gap-5 mb-10">
@@ -59,6 +86,15 @@ const SearchBar = () => {
         className="border px-5 py-3 rounded-xl text-lg"
       >
         Delete User
+      </button>
+
+      <button
+        onClick={() => {
+          handleUserLogout();
+        }}
+        className="border px-5 py-3 rounded-xl text-lg"
+      >
+        Logout
       </button>
     </div>
   );

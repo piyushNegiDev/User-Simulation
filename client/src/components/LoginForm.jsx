@@ -1,8 +1,12 @@
 import { Field, Form, Formik } from "formik";
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { AppDataContext } from "../context/AppDataContext";
 
 const LoginForm = () => {
   const [error, setError] = useState("");
+  const navigate = useNavigate();
+  const { fetchUserData } = useContext(AppDataContext);
 
   const handleUserLogin = async (values) => {
     try {
@@ -16,10 +20,16 @@ const LoginForm = () => {
       });
 
       if (!response.ok) {
+        console.log(response);
         throw new Error("Invalid Email or Password!");
       }
 
       const data = await response.json();
+
+      if (data.success) {
+        await fetchUserData();
+        navigate("/");
+      }
       console.log(data);
     } catch (error) {
       console.log(error.message);

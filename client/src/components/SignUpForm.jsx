@@ -1,8 +1,10 @@
 import { Field, Form, Formik } from "formik";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const SignUpForm = () => {
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   const handleUserSignup = async (values) => {
     try {
@@ -20,7 +22,10 @@ const SignUpForm = () => {
       }
 
       const data = await response.json();
-      console.log(data);
+
+      if (data.success) {
+        navigate("/login");
+      }
     } catch (error) {
       console.log(error.message);
       setError(error.message);
@@ -71,7 +76,7 @@ const SignUpForm = () => {
           </div>
           <div className="flex justify-end">
             <button type="submit" className="border px-5 py-1 rounded-lg">
-              Login
+              Sign Up
             </button>
           </div>
         </Form>

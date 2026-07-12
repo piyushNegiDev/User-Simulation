@@ -55,7 +55,35 @@ async function handleUserLogin(req, res) {
   });
 }
 
+async function handleUserLogout(req, res) {
+  res.clearCookie("token", {
+    httpOnly: true,
+    secure: false,
+    sameSite: "lax",
+  });
+  return res.json({ success: true, message: "Logout successfully!" });
+}
+
+async function handleIsUserLoggedIn(req, res) {
+  const userToken = req.cookies.token;
+
+  if (!userToken) {
+    return res.status(401).json({ message: "Unauthorized" });
+  }
+
+  try {
+    const decoded = jwt.verify(userToken, process.env.JWT_SECRET);
+    req.user = decoded;
+  } catch (error) {
+    return res.status(401).json({ message: error.message });
+  }
+
+  return res.status(200).json({ success: true });
+}
+
 module.exports = {
   handleUserSignup,
   handleUserLogin,
+  handleUserLogout,
+  handleIsUserLoggedIn,
 };
