@@ -15,7 +15,9 @@ const App = () => {
 
   const fetchUserData = async () => {
     try {
-      const response = await fetch("http://localhost:8001/api/users");
+      const response = await fetch("http://localhost:8001/api/users", {
+        credentials: "include",
+      });
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);

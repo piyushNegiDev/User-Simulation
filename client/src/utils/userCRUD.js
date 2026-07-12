@@ -6,6 +6,7 @@ export const addUser = async ({ values, fetchUserData, setAddingUser }) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(values),
+      credentials: "include",
     });
 
     if (!response.ok) {
@@ -35,7 +36,9 @@ export const searchUser = async ({
     return;
   }
   try {
-    const response = await fetch(`http://localhost:8001/api/users/${id}`);
+    const response = await fetch(`http://localhost:8001/api/users/${id}`, {
+      credentials: "include",
+    });
     console.log(response);
 
     if (!response.ok) {
@@ -56,6 +59,7 @@ export const deleteUser = async ({ id, setUserNotFound, fetchUserData }) => {
   try {
     const response = await fetch(`http://localhost:8001/api/users/${id}`, {
       method: "DELETE",
+      credentials: "include",
     });
 
     if (!response.ok) {
