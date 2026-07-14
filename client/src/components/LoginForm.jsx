@@ -6,7 +6,7 @@ import { AppDataContext } from "../context/AppDataContext";
 const LoginForm = () => {
   const [error, setError] = useState("");
   const navigate = useNavigate();
-  const { fetchUserData } = useContext(AppDataContext);
+  const { fetchUserData, setIsAuthenticated } = useContext(AppDataContext);
 
   const handleUserLogin = async (values) => {
     try {
@@ -27,6 +27,7 @@ const LoginForm = () => {
       const data = await response.json();
 
       if (data.success) {
+        setIsAuthenticated(true);
         await fetchUserData();
         navigate("/");
       }

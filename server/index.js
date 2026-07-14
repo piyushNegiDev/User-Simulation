@@ -15,7 +15,7 @@ const PORT = 8001;
 connectMongoDB("mongodb://127.0.0.1:27017/User-Simulation");
 
 //Middleware
-const { verifyToken } = require("./middleware/verfiyToken");
+const { verifyToken } = require("./middleware/verifyToken");
 app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 app.use(cookieParser());
 app.use(express.json());

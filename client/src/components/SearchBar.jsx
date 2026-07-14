@@ -11,6 +11,7 @@ const SearchBar = () => {
     setUserNotFound,
     setUsers,
     setAddingUser,
+    setIsAuthenticated,
   } = useContext(AppDataContext);
 
   const navigate = useNavigate();
@@ -30,6 +31,8 @@ const SearchBar = () => {
       const data = await response.json();
 
       if (data.success) {
+        setUsers([]);
+        setIsAuthenticated(false);
         navigate("/login");
       }
       //   console.log(data.success);

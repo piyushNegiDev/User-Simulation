@@ -36,7 +36,7 @@ async function handleCreateUser(req, res) {
   }
 
   const lastUser = await User.findOne().sort({ _id: -1 });
-  const newUserId = lastUser.userId + 1;
+  const newUserId = lastUser ? lastUser.userId + 1 : 1;
 
   try {
     const result = await User.create({

@@ -3,14 +3,20 @@ const jwt = require("jsonwebtoken");
 
 async function handleUserSignup(req, res) {
   const { user_name, email, password } = req.body;
-  await Account.create({
-    user_name,
-    email,
-    password,
-  });
-  return res
-    .status(201)
-    .json({ success: true, message: "User Created Successfully!" });
+  try {
+    await Account.create({
+      user_name,
+      email,
+      password,
+    });
+    return res
+      .status(201)
+      .json({ success: true, message: "User Created Successfully!" });
+  } catch (error) {
+    return res
+      .status(400)
+      .json({ success: false, message: "Email already exists" });
+  }
 }
 
 async function handleUserLogin(req, res) {
@@ -18,13 +24,13 @@ async function handleUserLogin(req, res) {
   const user = await Account.findOne({ email });
   if (!user) {
     return res.status(404).json({
-      message: "User not found",
+      message: "Invalid Credentials",
     });
   }
 
   if (user.password !== password) {
     return res.status(401).json({
-      message: "Invalid password",
+      message: "Invalid Credentials",
     });
   }
 

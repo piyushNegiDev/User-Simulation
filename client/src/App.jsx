@@ -14,10 +14,12 @@ const App = () => {
   const [userNotFound, setUserNotFound] = useState(false);
   const [addingUser, setAddingUser] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authLoading, setAuthLoading] = useState(false);
 
   const fetchUserData = async () => {
     console.log("Fetching users...");
     try {
+      setError(null);
       const response = await fetch("http://localhost:8001/api/users", {
         credentials: "include",
       });
@@ -32,6 +34,7 @@ const App = () => {
       const data = await response.json();
       console.log("Users:", data);
       setUsers(data);
+      setError(null);
     } catch (error) {
       setError(error.message);
     } finally {
@@ -42,6 +45,7 @@ const App = () => {
 
   const checkAuth = async () => {
     try {
+      setAuthLoading(true);
       const response = await fetch("http://localhost:8001/api/auth/me", {
         credentials: "include",
       });
@@ -56,16 +60,21 @@ const App = () => {
       }
     } catch (error) {
       console.log(error.message);
+      setAuthLoading(false);
+    } finally {
+      setAuthLoading(false);
     }
   };
 
   useEffect(() => {
     const initialFetch = async () => {
       await checkAuth();
-      await fetchUserData();
+      if (isAuthenticated) {
+        await fetchUserData();
+      }
     };
     initialFetch();
-  }, []);
+  }, [isAuthenticated]);
 
   return (
     <AppDataContext.Provider
@@ -84,6 +93,8 @@ const App = () => {
         addingUser,
         setAddingUser,
         isAuthenticated,
+        setIsAuthenticated,
+        authLoading,
       }}
     >
       <div className="px-10 py-5 min-h-screen bg-linear-to-r from-gray-600 to-gray-800 text-white">

@@ -3,8 +3,11 @@ import { AppDataContext } from "../context/AppDataContext";
 import { useContext } from "react";
 
 const ProtectedRoute = ({ children }) => {
-  const { isAuthenticated } = useContext(AppDataContext);
+  const { isAuthenticated, authLoading } = useContext(AppDataContext);
   console.log(isAuthenticated);
+  if (authLoading) {
+    return <p>loading</p>;
+  }
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
