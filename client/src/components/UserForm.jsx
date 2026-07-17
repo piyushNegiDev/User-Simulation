@@ -15,9 +15,9 @@ const UserForm = () => {
           job_title: "",
           gender: "",
         }}
-        onSubmit={(values) => {
+        onSubmit={async (values) => {
           console.log(values);
-          addUser({ values, fetchUserData, setAddingUser });
+          await addUser({ values, fetchUserData, setAddingUser });
         }}
       >
         <Form className="flex flex-col gap-2">

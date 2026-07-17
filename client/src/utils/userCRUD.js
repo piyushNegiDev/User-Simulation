@@ -16,7 +16,7 @@ export const addUser = async ({ values, fetchUserData, setAddingUser }) => {
 
     const data = await response.json();
     console.log("Success:", data);
-    fetchUserData();
+    await fetchUserData();
   } catch (err) {
     console.log(err.message);
   } finally {
@@ -32,7 +32,7 @@ export const searchUser = async ({
   setUsers,
 }) => {
   if (!inputValue) {
-    fetchUserData();
+    await fetchUserData();
     return;
   }
   try {
@@ -68,7 +68,7 @@ export const deleteUser = async ({ id, setUserNotFound, fetchUserData }) => {
 
     const data = await response.json();
     setUserNotFound(false);
-    fetchUserData();
+    await fetchUserData();
     console.log(data);
   } catch (err) {
     console.log(err.message);

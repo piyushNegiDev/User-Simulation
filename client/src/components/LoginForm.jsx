@@ -46,14 +46,14 @@ const LoginForm = () => {
           email: "",
           password: "",
         }}
-        onSubmit={(values) => {
+        onSubmit={async (values) => {
           console.log(values);
-          handleUserLogin(values);
+          await handleUserLogin(values);
         }}
       >
         <Form className="flex flex-col gap-5">
           <div className="flex justify-between">
-            <label htmlFor="email">Enter Email</label>
+            <label htmlFor="">Enter Email</label>
             <Field
               type="email"
               className="border rounded-lg py-1 px-2 focus:outline-none"
@@ -61,7 +61,7 @@ const LoginForm = () => {
             />
           </div>
           <div className="flex justify-between">
-            <label htmlFor="name">Enter Password</label>
+            <label htmlFor="">Enter Password</label>
             <Field
               type="password"
               className="border rounded-lg py-1 px-2 focus:outline-none"

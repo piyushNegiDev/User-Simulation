@@ -1,7 +1,6 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const mongoose = require("mongoose");
 
 const { connectMongoDB } = require("./connection");
 const userRouter = require("./routes/user");

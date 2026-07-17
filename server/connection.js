@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 
 async function connectMongoDB(url) {
   return mongoose
-    .connect("mongodb://127.0.0.1:27017/User-Simulation")
+    .connect(url)
     .then(() => {
       return console.log("MongoDB Connected!");
     })
